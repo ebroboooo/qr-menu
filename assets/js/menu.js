@@ -110,7 +110,7 @@
         '<div class="item-body">' +
           '<div class="item-head">' +
             "<h3>" + escapeHtml(text(item, "name", lang)) + "</h3>" +
-            '<div class="price">' + escapeHtml(price.text) + "<small>" + escapeHtml(price.currency) + "</small></div>" +
+            '<div class="price"><bdi>' + escapeHtml(price.text) + "</bdi> <small>" + escapeHtml(price.currency) + "</small></div>" +
           "</div>" +
           (desc ? '<p class="desc">' + escapeHtml(desc) + "</p>" : "") +
           (chips.length ? '<div class="chips">' + chips.join("") + "</div>" : "") +
