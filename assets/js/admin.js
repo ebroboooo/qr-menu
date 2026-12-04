@@ -445,9 +445,12 @@
   fillChecks();
   renderAll();
 
-  const hashTab = (location.hash || "").replace("#", "");
-  if (["items", "cats", "info", "qr"].indexOf(hashTab) !== -1) {
+  function applyHashTab() {
+    const hashTab = (location.hash || "").replace("#", "");
+    if (["items", "cats", "info", "qr"].indexOf(hashTab) === -1) return;
     const btn = el.tabs.querySelector('button[data-tab="' + hashTab + '"]');
     if (btn) btn.click();
   }
+  applyHashTab();
+  window.addEventListener("hashchange", applyHashTab);
 })();

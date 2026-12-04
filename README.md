@@ -4,7 +4,7 @@ A demo QR menu for restaurants and cafes: the customer scans the code on the tab
 
 **Demo project.** Sample data only ("حوش القهوة" / Hosh Coffee is invented). Food photos are AI-generated stock used as placeholders.
 
-- Live: _set after deploy_
+- Live: https://qr-menu-ochre-eight.vercel.app/
 - Customer menu: `/`
 - Owner dashboard: `/admin/`
 - Stack: static HTML/CSS/JS, no build step, no backend. Deployed on Vercel.
