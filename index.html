@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حوش القهوة — المنيو</title>
+<meta name="description" content="منيو رقمي — امسح الكود، شوف المنيو، واطلب من مكانك.">
+<meta name="theme-color" content="#20140f">
+<meta property="og:title" content="حوش القهوة — المنيو">
+<meta property="og:description" content="قهوة مختصة وحلويات بيتي — منيو رقمي">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/menu.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="brand">
+        <div class="logo" id="logo">☕</div>
+        <div class="brand-text">
+          <h1 id="restName">حوش القهوة</h1>
+          <p id="tagline">قهوة مختصة وحلويات بيتي</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <span class="table-badge" id="tableBadge" hidden></span>
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
+      </div>
+    </div>
+    <div class="hero-meta" id="heroMeta"></div>
+  </div>
+</header>
+
+<nav class="cats" id="catNav" aria-label="أقسام المنيو"></nav>
+
+<main class="wrap">
+  <div class="search-wrap">
+    <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    <input id="search" type="search" inputmode="search" autocomplete="off" aria-label="بحث">
+  </div>
+
+  <div id="menuRoot" class="menu-root"></div>
+
+  <div class="empty" id="emptyState" hidden></div>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <p id="footLine">منيو رقمي — عدّل بياناتك من لوحة المطعم في أي وقت</p>
+    <a href="/admin/" id="adminLink">لوحة المطعم</a>
+  </div>
+</footer>
+
+<script src="/assets/js/seed.js"></script>
+<script src="/assets/js/store.js"></script>
+<script src="/assets/js/menu.js"></script>
+</body>
+</html>

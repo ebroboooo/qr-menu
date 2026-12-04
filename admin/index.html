@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة المطعم — حوش القهوة</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/admin.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+
+<header class="appbar">
+  <div class="appbar-inner">
+    <div class="ab-brand">
+      <span class="ab-logo" id="abLogo">☕</span>
+      <div class="ab-text">
+        <strong id="abName">حوش القهوة</strong>
+        <span>لوحة المطعم · منيو QR</span>
+      </div>
+    </div>
+    <div class="ab-actions">
+      <a class="btn ghost" href="/" target="_blank" rel="noopener">معاينة المنيو ↗</a>
+      <span class="saved-pill" id="savedPill">محفوظ</span>
+    </div>
+  </div>
+</header>
+
+<div class="demo-note">
+  <strong>نسخة تجريبية.</strong>
+  التعديلات بتتحفظ في المتصفح ده بس (localStorage). في النسخة الحقيقية بتتحفظ في قاعدة بيانات المطعم وتظهر لكل الزباين فورًا.
+</div>
+
+<nav class="tabs" id="tabs" role="tablist">
+  <button type="button" role="tab" data-tab="items" aria-selected="true">الأصناف</button>
+  <button type="button" role="tab" data-tab="cats" aria-selected="false">الأقسام</button>
+  <button type="button" role="tab" data-tab="info" aria-selected="false">بيانات المطعم</button>
+  <button type="button" role="tab" data-tab="qr" aria-selected="false">رمز QR</button>
+</nav>
+
+<main class="wrap">
+
+  <!-- ===== items ===== -->
+  <section class="panel" id="panel-items">
+    <div class="toolbar">
+      <button class="btn primary" id="addItemBtn" type="button">+ إضافة صنف</button>
+      <div class="toolbar-filters">
+        <select id="filterCat" aria-label="فلترة بالقسم"><option value="">كل الأقسام</option></select>
+        <input id="filterText" type="search" placeholder="ابحث في الأصناف…" aria-label="بحث">
+      </div>
+    </div>
+    <div id="itemsList" class="list"></div>
+  </section>
+
+  <!-- ===== categories ===== -->
+  <section class="panel" id="panel-cats" hidden>
+    <div class="toolbar">
+      <button class="btn primary" id="addCatBtn" type="button">+ إضافة قسم</button>
+      <span class="hint">غيّر الاسم أو الإيموجي وبيتحفظ لوحده. السهمين بيرتّبوا الأقسام في المنيو.</span>
+    </div>
+    <div id="catsList" class="list"></div>
+  </section>
+
+  <!-- ===== restaurant info ===== -->
+  <section class="panel" id="panel-info" hidden>
+    <form id="infoForm" class="card form-grid" autocomplete="off">
+      <label>اسم المطعم (عربي)<input name="name_ar" type="text"></label>
+      <label>اسم المطعم (إنجليزي)<input name="name_en" type="text" dir="ltr"></label>
+      <label>الوصف المختصر (عربي)<input name="tagline_ar" type="text"></label>
+      <label>الوصف المختصر (إنجليزي)<input name="tagline_en" type="text" dir="ltr"></label>
+      <label>إيموجي الشعار<input name="emoji" type="text" maxlength="4" dir="ltr"></label>
+      <label>رقم الموبايل<input name="phone" type="tel" dir="ltr"></label>
+      <label>إنستجرام<input name="instagram" type="text" dir="ltr"></label>
+      <label>ساعات العمل (عربي)<input name="hours_ar" type="text"></label>
+      <label>ساعات العمل (إنجليزي)<input name="hours_en" type="text" dir="ltr"></label>
+      <label>العنوان (عربي)<input name="address_ar" type="text"></label>
+      <label>العنوان (إنجليزي)<input name="address_en" type="text" dir="ltr"></label>
+      <label>الواي فاي (عربي)<input name="wifi_ar" type="text"></label>
+      <label>الواي فاي (إنجليزي)<input name="wifi_en" type="text" dir="ltr"></label>
+      <label>العملة (عربي)<input name="currency_ar" type="text"></label>
+      <label>العملة (إنجليزي)<input name="currency_en" type="text" dir="ltr"></label>
+    </form>
+  </section>
+
+  <!-- ===== QR ===== -->
+  <section class="panel" id="panel-qr" hidden>
+    <div class="qr-grid">
+      <div class="card qr-controls">
+        <h2>رمز QR للطاولات</h2>
+        <p class="hint">اكتب رقم الطاولة، وجّه الكود للينك المنيو، ونزّل الصورة أو اطبعها.</p>
+        <label>رقم الطاولة (اختياري)<input id="qrTable" type="text" inputmode="numeric" placeholder="مثال: 7"></label>
+        <label>لينك المنيو<input id="qrBase" type="url" dir="ltr"></label>
+        <label>المقاس<select id="qrSize">
+          <option value="6">صغير (٦)</option>
+          <option value="9" selected>متوسط (٩)</option>
+          <option value="12">كبير (١٢)</option>
+        </select></label>
+        <div class="qr-actions">
+          <button class="btn primary" id="qrMake" type="button">تحديث الكود</button>
+          <button class="btn" id="qrDownload" type="button">تحميل PNG</button>
+          <button class="btn" id="qrPrint" type="button">طباعة</button>
+        </div>
+        <p class="hint" id="qrLink"></p>
+      </div>
+      <div class="card qr-preview">
+        <div class="qr-card" id="qrCard">
+          <div class="qr-brand" id="qrBrand">حوش القهوة</div>
+          <canvas id="qrCanvas" width="300" height="300"></canvas>
+          <div class="qr-table" id="qrTableLabel">امسح الكود وشوف المنيو</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel data-panel">
+    <div class="data-actions">
+      <button class="btn" id="exportBtn" type="button">تصدير JSON</button>
+      <label class="btn" for="importFile">استيراد JSON</label>
+      <input id="importFile" type="file" accept="application/json" hidden>
+      <button class="btn danger" id="resetBtn" type="button">رجّع البيانات التجريبية</button>
+    </div>
+  </section>
+</main>
+
+<!-- item editor -->
+<dialog id="itemDialog" class="dialog">
+  <form method="dialog" id="itemForm" autocomplete="off">
+    <h2 id="dialogTitle">إضافة صنف</h2>
+    <div class="dialog-body form-grid">
+      <label>القسم<select name="category" id="itemCat" required></select></label>
+      <label>السعر (بالجنيه)<input name="price" type="number" min="0" step="1" required inputmode="decimal"></label>
+      <label>الاسم (عربي)<input name="name_ar" type="text" required></label>
+      <label>الاسم (إنجليزي)<input name="name_en" type="text" dir="ltr"></label>
+      <label class="wide">الوصف (عربي)<textarea name="desc_ar" rows="2"></textarea></label>
+      <label class="wide">الوصف (إنجليزي)<textarea name="desc_en" rows="2" dir="ltr"></textarea></label>
+      <label class="wide">صورة (لينك)<input name="image" type="url" dir="ltr" placeholder="https://… أو سيبه فاضي"></label>
+      <label>إيموجي بديل<input name="emoji" type="text" maxlength="4" dir="ltr" placeholder="☕"></label>
+      <label class="check"><input name="available" type="checkbox" checked> متوفر</label>
+      <fieldset class="wide">
+        <legend>وسوم</legend>
+        <div class="checks" id="tagChecks"></div>
+      </fieldset>
+      <fieldset class="wide">
+        <legend>مسببات الحساسية</legend>
+        <div class="checks" id="allergenChecks"></div>
+      </fieldset>
+    </div>
+    <div class="dialog-actions">
+      <button class="btn" value="cancel" type="submit" formnovalidate>إلغاء</button>
+      <button class="btn primary" value="save" type="submit">حفظ الصنف</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="/assets/js/seed.js"></script>
+<script src="/assets/js/store.js"></script>
+<script src="/assets/vendor/qrcode.js"></script>
+<script src="/assets/js/admin.js"></script>
+</body>
+</html>
