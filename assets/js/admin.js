@@ -444,4 +444,10 @@
 
   fillChecks();
   renderAll();
+
+  const hashTab = (location.hash || "").replace("#", "");
+  if (["items", "cats", "info", "qr"].indexOf(hashTab) !== -1) {
+    const btn = el.tabs.querySelector('button[data-tab="' + hashTab + '"]');
+    if (btn) btn.click();
+  }
 })();

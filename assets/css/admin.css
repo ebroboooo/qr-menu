@@ -106,6 +106,7 @@ body {
 .wrap { max-width: 980px; margin: 0 auto; padding: 14px 18px 0; }
 
 .panel { display: grid; gap: 14px; }
+.panel[hidden] { display: none !important; }
 
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
